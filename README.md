@@ -22,6 +22,11 @@ The tool fails safely with a non-zero exit code if a reliable baseline cannot be
 
 ## Installation (pipx, Ubuntu 24.04 / Python 3.12)
 
+This repository (`MEl-Deeb/dnsvalidator`) is a customized fork of the original
+upstream project (`vortexau/dnsvalidator`). The commands below install **this
+customized 0.2.0 version**. To install the unmodified original instead, see
+[Upstream project](#upstream-project).
+
 ```bash
 # 1. Install pipx and a usable venv backend
 sudo apt update
@@ -29,12 +34,17 @@ sudo apt install -y pipx python3-venv
 pipx ensurepath
 # open a new shell (or `source ~/.bashrc`) so ~/.local/bin is on PATH
 
-# 2a. Install from a local checkout (development / review)
-cd /path/to/dnsvalidator
-python3 -m pipx install . --force
+# 2a. Install this customized version directly from git
+python3 -m pipx install "git+https://github.com/MEl-Deeb/dnsvalidator.git"
 
-# 2b. Or install directly from git
-# python3 -m pipx install "git+https://github.com/vortexau/dnsvalidator.git"
+# 2b. Or pin to an exact commit (recommended for reproducible deployments)
+python3 -m pipx install --force \
+  "git+https://github.com/MEl-Deeb/dnsvalidator.git@<commit-sha>"
+
+# 2c. Or install from a local clone (development / review)
+git clone https://github.com/MEl-Deeb/dnsvalidator.git
+cd dnsvalidator
+python3 -m pipx install . --force
 ```
 
 Verify the isolated install:
@@ -51,13 +61,34 @@ Rollback / uninstall:
 
 ```bash
 python3 -m pipx uninstall dnsvalidator
-# then reinstall a known-good version, e.g. a pinned git tag or prior wheel:
-python3 -m pipx install ./dnsvalidator-0.1-py3-none-any.whl
+# then reinstall the verified 0.1 revision. That commit is part of this
+# repository's own history, so pin it here (it does not exist upstream):
+python3 -m pipx install \
+  "git+https://github.com/MEl-Deeb/dnsvalidator.git@299554f7776d89c9971679d3460b137dbcd39941"
 ```
+
+To roll back to an earlier commit of *this* customized repository, reinstall it
+with that commit SHA in place of `<commit-sha>`.
+
+To install the original unmodified upstream project instead, use the commands
+under [Upstream project](#upstream-project).
 
 > Note: the Ubuntu 24.04 / pipx / Python 3.12 steps above are provided as the
 > deployment procedure. They were **not** executed as part of this review; only
 > Windows/Python 3.12 build, wheel install, and unit tests were run locally.
+
+## Upstream project
+
+The original unmodified DNSValidator lives at
+<https://github.com/vortexau/dnsvalidator>. To install the original upstream
+release rather than this customized version:
+
+```bash
+python3 -m pipx install "git+https://github.com/vortexau/dnsvalidator.git"
+```
+
+Changes in this customized repository are listed under
+[License and attribution](#license-and-attribution).
 
 ## Usage
 
