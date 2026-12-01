@@ -45,14 +45,31 @@ exec((BASE_DIR / "dnsvalidator" / "lib" / "core" / "__version__.py").read_text(e
 
 setup(
     name="DNSValidator",
-    license="GPLv3",
+    # SPDX license expression (GPLv3, matching the bundled LICENSE file).
+    license="GPL-3.0-only",
+    license_files=("LICENSE",),
     description="Maintains a list of DNS servers useful for brute forcing.",
     long_description=read_file("README.md", "DNSValidator: validate public DNS resolvers against trusted baselines."),
     long_description_content_type="text/markdown",
+    # Original upstream authors are credited here and in the runtime banner.
     author="vortexau and codingo",
     version=version_ns["__version__"],
     author_email="",
-    url="https://github.com/vortexau/dnsvalidator",
+    url="https://github.com/MEl-Deeb/dnsvalidator",
+    project_urls={
+        "Source": "https://github.com/MEl-Deeb/dnsvalidator",
+        "Upstream": "https://github.com/vortexau/dnsvalidator",
+        "Credits": "https://github.com/vortexau/dnsvalidator/blob/master/CREDITS.md",
+    },
+    classifiers=[
+        "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+    ],
     packages=find_packages(exclude=("tests", "tests.*")),
     package_data={"dnsvalidator": ["*.txt"]},
     entry_points={"console_scripts": ["dnsvalidator = dnsvalidator.dnsvalidator:main"]},

@@ -216,3 +216,24 @@ comm -3 <(sort -u resolvers-vpn.txt) <(sort -u resolvers-direct.txt) | wc -l
 
 Note: steps 1–7 and tests A–D above are the validation procedure; only the
 Windows-local unit tests and wheel/sdist install were executed in this review.
+
+## License and attribution
+
+DNSValidator is free software licensed under the **GNU General Public License
+v3.0**. See [LICENSE](LICENSE) for the full license text.
+
+- **Original work**: Copyright (C) James McLean
+  ([@vortexau](https://twitter.com/vortexau)) and Michael Skelton
+  ([@codingo_](https://twitter.com/codingo_)).
+- **Original upstream project**: <https://github.com/vortexau/dnsvalidator>
+- **This repository**: <https://github.com/MEl-Deeb/dnsvalidator>
+
+This repository is a modified version of the upstream project. Modifications
+made in 2026 (2026-12-01) include: configurable trusted baseline resolvers with
+provider-group independence accounting, resilience to individual baseline
+failures, bounded task submission with an overall timeout, atomic output
+replacement, expanded test coverage, packaging and licensing fixes, and Python
+3.12 compatibility.
+
+The original author metadata, the runtime banner credits, `CREDITS.md` and the
+upstream links in this README are preserved as they appeared upstream.
