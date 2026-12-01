@@ -1,3 +1,11 @@
 .git
 .github
 Dockerfile
+dist
+build
+*.egg-info
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+tests

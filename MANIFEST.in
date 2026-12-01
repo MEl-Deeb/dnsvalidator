@@ -1,0 +1,9 @@
+include README.md
+include CREDITS.md
+include requirements.txt
+include test-requirements.txt
+include Dockerfile
+include .dockerignore
+
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]

@@ -1,4 +1,5 @@
-requests
-dnspython
-colorclass
-
+pytest>=7.4
+requests>=2.31.0
+dnspython>=2.6.1
+colorclass>=2.2.2
+netaddr>=0.10.1
